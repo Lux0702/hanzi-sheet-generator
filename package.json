@@ -1,12 +1,43 @@
 {
-  "name": "hanzi-practice-pdf",
+  "name": "hanzi-sheet-generator",
   "private": true,
   "version": "1.0.0",
+  "description": "Tao vo luyen viet chu Han PDF A4 kem huong dan thu tu net",
+  "main": "electron/main.cjs",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "electron:start": "electron .",
+    "build:exe": "npm run build && electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.lux0702.hanzisheetgenerator",
+    "productName": "Hanzi Sheet Generator",
+    "directories": {
+      "output": "release"
+    },
+    "asar": true,
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "node_modules/hanzi-writer-data/*.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "Hanzi-Sheet-Generator-Offline.exe"
+    }
   },
   "dependencies": {
     "hanzi-writer-data": "^2.0.1",
@@ -22,6 +53,8 @@
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
     "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
     "tailwindcss": "^4.0.9",
     "typescript": "^5.7.3",
     "vite": "^6.2.0"

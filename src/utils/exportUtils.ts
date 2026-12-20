@@ -7,6 +7,28 @@ async function waitForFonts() {
   }
 }
 
+async function renderPageToPng(el: HTMLElement): Promise<string> {
+  const baseOptions = {
+    pixelRatio: 2.5,
+    backgroundColor: '#ffffff',
+    width: 794,
+    height: 1123,
+    style: {
+      transform: 'none',
+      margin: '0',
+      boxShadow: 'none',
+    },
+    cacheBust: true,
+  };
+
+  try {
+    return await toPng(el, baseOptions);
+  } catch {
+    // Fallback for 100% offline mode if external Google Font stylesheet is unreachable
+    return await toPng(el, { ...baseOptions, skipFonts: true });
+  }
+}
+
 export async function exportPagesToPdf(
   pageElements: HTMLElement[],
   filename = 'vo-luyen-chu-han-A4.pdf',
@@ -20,20 +42,7 @@ export async function exportPagesToPdf(
   // Render each unique page once at high DPI for speed & sharpness
   const capturedPages: string[] = [];
   for (let i = 0; i < pageElements.length; i++) {
-    const el = pageElements[i];
-    const dataUrl = await toPng(el, {
-      pixelRatio: 2.5,
-      backgroundColor: '#ffffff',
-      width: 794,
-      height: 1123,
-      style: {
-        transform: 'none',
-        margin: '0',
-        boxShadow: 'none',
-      },
-      cacheBust: true,
-    });
-    capturedPages.push(dataUrl);
+    capturedPages.push(await renderPageToPng(pageElements[i]));
   }
 
   const pdf = new jsPDF({
@@ -68,19 +77,7 @@ export async function exportPagesToPng(
   await waitForFonts();
 
   for (let i = 0; i < pageElements.length; i++) {
-    const el = pageElements[i];
-    const dataUrl = await toPng(el, {
-      pixelRatio: 2.5,
-      backgroundColor: '#ffffff',
-      width: 794,
-      height: 1123,
-      style: {
-        transform: 'none',
-        margin: '0',
-        boxShadow: 'none',
-      },
-      cacheBust: true,
-    });
+    const dataUrl = await renderPageToPng(pageElements[i]);
 
     const link = document.createElement('a');
     link.download =

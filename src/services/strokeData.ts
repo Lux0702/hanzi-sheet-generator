@@ -13,7 +13,10 @@ export async function fetchStrokeData(char: string): Promise<StrokeData | null> 
 
   const promise = (async () => {
     const encoded = encodeURIComponent(char);
-    const urls = import.meta.env.DEV
+    const isLocal =
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+    const urls = isLocal
       ? [
           `/hanzi-data/${encoded}.json`,
           `https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/${encoded}.json`,
