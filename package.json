@@ -22,9 +22,11 @@
     "files": [
       "dist/**/*",
       "electron/**/*",
+      "build/icon.png",
       "node_modules/hanzi-writer-data/*.json"
     ],
     "win": {
+      "icon": "build/icon.ico",
       "target": [
         {
           "target": "portable",
@@ -33,7 +35,7 @@
           ]
         }
       ],
-      "signAndEditExecutable": false
+      "signExecutable": false
     },
     "portable": {
       "artifactName": "Hanzi-Sheet-Generator-Offline.exe"

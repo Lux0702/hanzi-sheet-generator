@@ -104,6 +104,7 @@ async function createWindow() {
     minWidth: 1024,
     minHeight: 680,
     title: 'Tạo Vở Luyện Viết Chữ Hán — Offline',
+    icon: path.join(__dirname, '..', 'build', 'icon.png'),
     autoHideMenuBar: true,
     webPreferences: {
       contextIsolation: true,
